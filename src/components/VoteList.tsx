@@ -11,7 +11,7 @@ export default function VoteList({ votes }: VoteListProps) {
   return (
     <div className="max-w-2xl mx-auto px-4 mb-16">
       <h2 className="text-2xl font-bold text-center text-gray-700 mb-8 flex items-center justify-center gap-2">
-        Palpites da Família <span className="text-[#FFB6D9]">❤️</span>
+        Palpites da Família e Amigos <span className="text-[#FFB6D9]">❤️</span>
       </h2>
       
       <div className="flex flex-col gap-4">
