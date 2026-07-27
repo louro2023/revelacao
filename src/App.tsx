@@ -9,6 +9,7 @@ import Header from './components/Header';
 import VoteForm from './components/VoteForm';
 import Stats from './components/Stats';
 import VoteList from './components/VoteList';
+import DiaperSupport from './components/DiaperSupport';
 import Footer from './components/Footer';
 import { Vote, VoteOption } from './types';
 import { database } from './lib/firebase';
@@ -108,6 +109,7 @@ export default function App() {
         )}
         {votes.length > 0 && <Stats votes={votes} />}
         <VoteList votes={votes} />
+        <DiaperSupport />
         <Footer />
       </div>
     </div>
