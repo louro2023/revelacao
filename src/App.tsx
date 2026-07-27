@@ -14,6 +14,8 @@ import Footer from './components/Footer';
 import { Vote, VoteOption } from './types';
 import { database } from './lib/firebase';
 
+const babyBackground = new URL('../assets/baby-background.webp', import.meta.url).href;
+
 export default function App() {
   const [votes, setVotes] = useState<Vote[]>([]);
   const [hasVotedMessage, setHasVotedMessage] = useState<string | null>(null);
@@ -80,14 +82,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-sans relative text-gray-800">
-      {/* Background with dots */}
-      <div className="fixed inset-0 pointer-events-none -z-10" 
+      {/* Delicate baby-themed background */}
+      <div
+        className="fixed inset-0 pointer-events-none -z-20"
         style={{
-          backgroundColor: '#fafcff',
-          backgroundImage: 'radial-gradient(#7ec8ff33 1.5px, transparent 1.5px), radial-gradient(#ffb6d933 1.5px, transparent 1.5px)',
-          backgroundSize: '40px 40px, 40px 40px',
-          backgroundPosition: '0 0, 20px 20px'
+          backgroundColor: '#fffcfa',
+          backgroundImage: `url(${babyBackground})`,
+          backgroundRepeat: 'repeat',
+          backgroundSize: '680px 680px',
+          backgroundPosition: 'center top',
         }}
+      />
+      <div
+        className="fixed inset-0 pointer-events-none -z-10 bg-gradient-to-b from-white/20 via-white/55 to-white/30"
+        aria-hidden="true"
       />
       
       <div className="container mx-auto py-12 md:py-16">
