@@ -15,7 +15,6 @@ import { Vote, VoteOption } from './types';
 import { database } from './lib/firebase';
 
 const babyBackground = new URL('../assets/baby-background.webp', import.meta.url).href;
-const SHOW_DIAPER_SUPPORT = false;
 
 export default function App() {
   const [votes, setVotes] = useState<Vote[]>([]);
@@ -118,7 +117,7 @@ export default function App() {
         )}
         {votes.length > 0 && <Stats votes={votes} />}
         <VoteList votes={votes} />
-        {SHOW_DIAPER_SUPPORT && <DiaperSupport />}
+        <DiaperSupport />
         <Footer />
       </div>
     </div>
