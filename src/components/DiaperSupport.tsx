@@ -4,13 +4,14 @@ import { motion } from 'motion/react';
 
 const diaperImage = new URL('../../assets/diaper-fun.png', import.meta.url).href;
 const pixQrCode = new URL('../../assets/pix-qrcode.png', import.meta.url).href;
-const pixKey = '5da4437a-2c51-4a10-b24d-6f7d25a9f309';
+const pixCopyAndPaste =
+  '00020126580014BR.GOV.BCB.PIX01365da4437a-2c51-4a10-b24d-6f7d25a9f3095204000053039865802BR5901N6001C62070503***6304734C';
 
 export default function DiaperSupport() {
   const [hasCopied, setHasCopied] = useState(false);
 
   const handleCopyPix = async () => {
-    await navigator.clipboard.writeText(pixKey);
+    await navigator.clipboard.writeText(pixCopyAndPaste);
     setHasCopied(true);
     setTimeout(() => setHasCopied(false), 2500);
   };
@@ -69,23 +70,23 @@ export default function DiaperSupport() {
           <p className="mb-3 text-sm font-semibold text-gray-600">
             Prefere o copia e cola? Sem cagada: é só tocar e copiar. 👇
           </p>
-          <div className="flex flex-col items-stretch gap-2 sm:flex-row">
-            <code className="min-w-0 flex-1 overflow-x-auto rounded-xl bg-gray-100 px-3 py-3 text-xs font-semibold text-gray-600 sm:text-sm">
-              {pixKey}
-            </code>
-            <button
-              type="button"
-              onClick={handleCopyPix}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7EC8FF] to-[#FFB6D9] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md active:scale-95"
-              aria-label="Copiar chave Pix"
-            >
-              {hasCopied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-              {hasCopied ? 'Copiado! Sem cagada 🎉' : 'Copiar Pix'}
-            </button>
-          </div>
-          <span className="sr-only" aria-live="polite">
-            {hasCopied ? 'Chave Pix copiada para a área de transferência.' : ''}
-          </span>
+          <button
+            type="button"
+            onClick={handleCopyPix}
+            className="mx-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7EC8FF] to-[#FFB6D9] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md active:scale-95"
+            aria-label="Copiar Pix copia e cola"
+          >
+            {hasCopied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+            Pix copia e cola
+          </button>
+          <p
+            className={`mt-3 text-sm font-bold text-emerald-600 transition-opacity ${
+              hasCopied ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+            aria-live="polite"
+          >
+            Pix copia e cola copiado! Agora é só abrir o banco 🎉
+          </p>
         </div>
       </div>
     </motion.aside>
