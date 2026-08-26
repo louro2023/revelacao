@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { onValue, ref, runTransaction } from 'firebase/database';
 import Header from './components/Header';
-import VoteForm from './components/VoteForm';
+import RevealQuiz from './components/RevealQuiz';
 import Stats from './components/Stats';
 import VoteList from './components/VoteList';
 import DiaperSupport from './components/DiaperSupport';
@@ -18,9 +18,9 @@ const babyBackground = new URL('../assets/baby-background.webp', import.meta.url
 
 export default function App() {
   const [votes, setVotes] = useState<Vote[]>([]);
-  const [hasVotedMessage, setHasVotedMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [databaseError, setDatabaseError] = useState<string | null>(null);
+  const [hasRevealed, setHasRevealed] = useState(false);
 
   useEffect(() => {
     const votesRef = ref(database, 'votes');
@@ -67,8 +67,6 @@ export default function App() {
       });
 
       if (!result.committed) {
-        setHasVotedMessage('Você já enviou seu palpite ❤️');
-        setTimeout(() => setHasVotedMessage(null), 4000);
         return false;
       }
 
@@ -100,10 +98,11 @@ export default function App() {
       
       <div className="container mx-auto py-12 md:py-16">
         <Header />
-        <VoteForm
+        <RevealQuiz
+          votes={votes}
           onVote={handleVote}
-          hasVotedMessage={hasVotedMessage}
-          disabled={isLoading}
+          isLoading={isLoading}
+          onReveal={() => setHasRevealed(true)}
         />
         {isLoading && (
           <p className="text-center text-gray-500 font-medium mb-8">
@@ -115,10 +114,14 @@ export default function App() {
             {databaseError}
           </p>
         )}
-        {votes.length > 0 && <Stats votes={votes} />}
-        <VoteList votes={votes} />
-        <DiaperSupport />
-        <Footer />
+        {hasRevealed && (
+          <>
+            {votes.length > 0 && <Stats votes={votes} />}
+            <VoteList votes={votes} />
+            <DiaperSupport />
+            <Footer />
+          </>
+        )}
       </div>
     </div>
   );
