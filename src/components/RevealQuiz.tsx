@@ -170,16 +170,25 @@ export default function RevealQuiz({ votes, isLoading, onVote, onReveal }: Revea
               className="relative text-center"
             >
               <QuizProgress current={1} />
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#8062a5]">Primeira pista</p>
+              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#8062a5]">Primeira charada</p>
               <h2 className="mb-7 text-2xl font-extrabold text-gray-700 md:text-3xl">
-                “Tenho cinco letras, começo como a Lua e termino como a Aurora. Quem sou eu?”
+                “Quanto mais tentam me descobrir, mais palpites eu ganho. Só desapareço na hora da
+                revelação. O que sou?”
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
-                <QuizButton onClick={() => answerRiddle('Quase! Guarde a próxima pista 💫', 'riddle-two')}>
-                  Enrico
+                <QuizButton
+                  onClick={() =>
+                    answerRiddle('Ela também cresce! Mas será que é a resposta? 🤔', 'riddle-two')
+                  }
+                >
+                  A ansiedade
                 </QuizButton>
-                <QuizButton onClick={() => answerRiddle('Essa pista brilhou! ✨', 'riddle-two')}>
-                  Laura
+                <QuizButton
+                  onClick={() =>
+                    answerRiddle('Acertou a charada — mas o mistério continua! ✨', 'riddle-two')
+                  }
+                >
+                  O mistério
                 </QuizButton>
               </div>
               {riddleFeedback && <Feedback text={riddleFeedback} />}
@@ -195,17 +204,27 @@ export default function RevealQuiz({ votes, isLoading, onVote, onReveal }: Revea
               className="relative text-center"
             >
               <QuizProgress current={2} />
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#8062a5]">Segunda pista</p>
+              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#8062a5]">Segunda charada</p>
               <h2 className="mb-3 text-2xl font-extrabold text-gray-700 md:text-3xl">
-                Leve, Amor, União, Riso e Alegria.
+                Desejos, formato da barriga e batimentos...
               </h2>
-              <p className="mb-7 text-gray-600">As primeiras letras escondem qual nome?</p>
+              <p className="mb-7 text-gray-600">
+                Dizem que tudo isso dá pistas. Qual delas revela o segredo sem errar?
+              </p>
               <div className="grid gap-3 sm:grid-cols-2">
-                <QuizButton onClick={() => answerRiddle('Olhe só para as iniciais: L-A-U-R-A 💗', 'guess')}>
-                  Enrico
+                <QuizButton
+                  onClick={() =>
+                    answerRiddle('Às vezes o coração acerta... ou será que não? 💫', 'guess')
+                  }
+                >
+                  A intuição
                 </QuizButton>
-                <QuizButton onClick={() => answerRiddle('L-A-U-R-A! Você decifrou 💗', 'guess')}>
-                  Laura
+                <QuizButton
+                  onClick={() =>
+                    answerRiddle('Exato! Até a revelação, tudo pode enganar. 👀', 'guess')
+                  }
+                >
+                  Nenhuma delas
                 </QuizButton>
               </div>
               {riddleFeedback && <Feedback text={riddleFeedback} />}
